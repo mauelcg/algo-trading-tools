@@ -1,0 +1,75 @@
+version: "3.9"
+
+# 1. Define common environment variables
+x-env-redis: &env-redis
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+
+# 2. Define a base service configuration (Restart & Networks)
+x-base-service: &base-service
+  restart: unless-stopped
+  networks:
+    - default
+
+# 3. Define the build config for strategies since it is repeated often
+x-strategy-build: &strategy-build
+  <<: *base-service
+  build:
+    context: .
+    dockerfile: Dockerfile.strategy
+
+# --- Services ---
+services:
+  ema_btcusdt:
+    <<: *strategy-build
+    environment:
+      <<: *env-redis
+      STRATEGY: "ema"
+      SYMBOL: "BTCUSDT"
+
+  ema_ethusdt:
+    <<: *strategy-build
+    environment:
+      <<: *env-redis
+      STRATEGY: "ema"
+      SYMBOL: "ETHUSDT"
+
+  ema_solusdt:
+    <<: *strategy-build
+    environment:
+      <<: *env-redis
+      STRATEGY: "ema"
+      SYMBOL: "SOLUSDT"
+
+  hedge_scalp_solusdt:
+    <<: *strategy-build
+    environment:
+      <<: *env-redis
+      STRATEGY: "hedge-scalp"
+      SYMBOL: "SOLUSDT"
+
+  feeder:
+    <<: *base-service
+    build:
+      context: .
+      dockerfile: Dockerfile.feeder
+    environment:
+      <<: *env-redis
+      STRATEGY: "hedge-scalp"
+      SYMBOL: "SOLUSDT"
+
+  aggregator:
+    <<: *base-service
+    build:
+      context: .
+      dockerfile: Dockerfile.aggregator
+    environment:
+      <<: *env-redis
+
+volumes:
+  redis_data:
+
+networks:
+  default:
+    name: low-latency-architecture_default
+    external: true

@@ -1,0 +1,13 @@
+regimes:
+  trend:
+    enabled: true
+    window_bars: 20
+    mins_abs_slope: 0.0005
+    min_r2: 0.3
+  volatility:
+    enabled: true
+    window_bars: 30
+    thresholds:
+      high: 0.02
+      low: 0.005
+update_interval_sec: 2

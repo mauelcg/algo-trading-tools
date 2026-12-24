@@ -1,0 +1,57 @@
+# ============================================================================
+# .env.hedge_scalp - Environment file for Hedge Scalp Strategy
+# ============================================================================
+
+# Strategy Identity
+STRATEGY_NAME=HedgeScalp
+
+# Base Parameters
+DEFAULT_DEPOSIT=1000
+DEFAULT_LEVERAGE=10
+DEFAULT_COMMISSION=0.1
+DEFAULT_ROUND_PRICE=2
+DEFAULT_ROUND_QTY=3
+
+# Risk Management
+MDD_ENABLED=true
+MAX_DRAWDOWN_PERCENT=15.0 # Lower down for volatile regimes
+MAX_EQUITY_TRACKING=true
+
+# Exit Settings
+VOLUME_DOWNTREND_EXIT_ENABLED=false
+TIME_EXIT_ENABLED=false
+MAX_POSITION_HOLD_TIME=86400  # 24 hours in seconds
+
+# Memory Management
+MAX_HISTORY_LEN=1000
+MAX_BARS_DICT_SIZE=1000
+MAX_TREND_DF_SIZE=500
+
+# Grid Parameters (example - adjust as needed)
+ORDER_1_LONG=10.0
+ORDER_2_LONG=20.0
+ORDER_3_LONG=30.0
+ORDER_4_LONG=40.0
+ORDER_5_SHORT=50.0
+
+# LONG_1_DCA_PER=0.75
+# LONG_2_DCA_PER=1.5
+# LONG_3_DCA_PER=2.25
+# LONG_4_DCA_PER=3.0
+# SHORT_5_DCA_PER=3.75
+
+LONG_1_DCA_PER=0.3
+LONG_2_DCA_PER=0.6
+LONG_3_DCA_PER=0.9
+LONG_4_DCA_PER=1.2
+SHORT_5_DCA_PER=1.5
+
+TP_LONG=2.0
+TP_SHORT=2.0
+
+# Indicator Settings
+EMA_LENGTH=20
+ATR_PERIOD=14
+
+# Timeframe
+SELECTED_TIMEFRAME=MINUTE_01
